@@ -1,6 +1,7 @@
 # Local .terraform directories
 .terraform/
-
+.terraform*
+plan.txt
 # .tfstate files
 *.tfstate
 *.tfstate.*
