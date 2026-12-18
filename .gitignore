@@ -2,6 +2,8 @@
 .terraform/
 .terraform*
 plan.txt
+dist/
+cloudbinary-dev-jobportal.pem
 # .tfstate files
 *.tfstate
 *.tfstate.*
