@@ -5,6 +5,7 @@ data "terraform_remote_state" "layer_1" {
     bucket = var.layer1_state_bucket
     key    = var.layer1_state_key
     region = var.aws_region
+    profile = "svc-iac-demo"
   }
 }
 
