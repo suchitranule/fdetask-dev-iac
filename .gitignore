@@ -5,7 +5,7 @@
 *.tfstate
 *.tfstate.*
 cloudbinary-dev-jobportal.pem
-
+dist/
 # Crash log files
 crash.log
 crash.*.log
