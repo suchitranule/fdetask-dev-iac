@@ -2,9 +2,9 @@ data "terraform_remote_state" "layer_1" {
   backend = "s3"
 
   config = {
-    bucket = var.layer1_state_bucket
-    key    = var.layer1_state_key
-    region = var.aws_region
+    bucket  = var.layer1_state_bucket
+    key     = var.layer1_state_key
+    region  = var.aws_region
     profile = "svc-iac-demo"
   }
 }
