@@ -2,6 +2,7 @@
 .terraform/
 dist
 cloudbinary-dev-jobportal.pem
+.gitattributes
 
 
 # .tfstate files
