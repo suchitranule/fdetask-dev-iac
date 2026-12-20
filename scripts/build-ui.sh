@@ -12,7 +12,7 @@ RELEASE_VERSION="${RELEASE_VERSION:-$(date -u +%Y%m%d-%H%M%S)-${COMMIT_HASH}}"
 
 echo "== Validating Layer-3 UI Code (Release: $RELEASE_VERSION) =="
 node --check "$LAYER3_DIR/ui/app.js"
-grep -q '<script src="/app.js"' "$LAYER3_DIR/ui/index.html"
+grep -q '<script src="app.js"' "$LAYER3_DIR/ui/index.html"
 grep -q '/var/www/jobportal' "$LAYER3_DIR/ui/nginx.conf"
 bash -n "$LAYER3_DIR/deployment/common.sh" "$LAYER3_DIR/deployment/ui/deploy.sh"
 

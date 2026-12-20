@@ -11,12 +11,25 @@ COMMIT_HASH="$(echo "${CODEBUILD_RESOLVED_SOURCE_VERSION:-$(git rev-parse --shor
 RELEASE_VERSION="${RELEASE_VERSION:-$(date -u +%Y%m%d-%H%M%S)-${COMMIT_HASH}}"
 
 echo "== Validating Layer-3 API Code (Release: $RELEASE_VERSION) =="
-python3 -m venv /tmp/jobportal-api-venv
-/tmp/jobportal-api-venv/bin/pip install --quiet -r "$LAYER3_DIR/api/requirements.txt"
-/tmp/jobportal-api-venv/bin/python -m py_compile "$LAYER3_DIR/api/app.py"
+VENV_DIR="/tmp/jobportal-api-venv"
+
+python3 -m venv "$VENV_DIR"
+
+if [[ -f "$VENV_DIR/Scripts/python.exe" ]]; then
+    VENV_PYTHON="$VENV_DIR/Scripts/python.exe"
+    VENV_PIP="$VENV_DIR/Scripts/pip.exe"
+else
+    VENV_PYTHON="$VENV_DIR/bin/python"
+    VENV_PIP="$VENV_DIR/bin/pip"
+fi
+
+"$VENV_PIP" install --quiet -r "$LAYER3_DIR/api/requirements.txt"
+
+"$VENV_PYTHON" -m py_compile "$LAYER3_DIR/api/app.py"
+
 (
   cd "$LAYER3_DIR/api"
-  /tmp/jobportal-api-venv/bin/python -c "import app; routes = [r.path for r in app.app.routes]; print('routes:', routes); assert '/health' in routes and '/api/health' in routes"
+  "$VENV_PYTHON" -c "import app; routes = [r.path for r in app.app.routes]; print('routes:', routes); assert '/health' in routes and '/api/health' in routes"
 )
 bash -n "$LAYER3_DIR/deployment/common.sh" "$LAYER3_DIR/deployment/api/deploy.sh"
 
